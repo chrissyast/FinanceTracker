@@ -1,23 +1,39 @@
+package deduction;
+
 import time.Period;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class Deduction {
+
+    List<Threshold> thresholds;
+    String name;
+    RoundingMode roundingMode;
     public Deduction(List<Threshold> thresholds) {
         Collections.sort(thresholds, (t1, t2) -> t1.amountLimit < t2.amountLimit ? -1 : 1);
         this.thresholds = thresholds;
     }
 
     public Deduction(String name, List<Threshold> thresholds) {
-    Collections.sort(thresholds, (t1, t2) -> t1.amountLimit < t2.amountLimit ? -1 : 1);
-    this.thresholds = thresholds;
-    this.name = name;
+        Collections.sort(thresholds, (t1, t2) -> t1.amountLimit < t2.amountLimit ? -1 : 1);
+        this.thresholds = thresholds;
+        this.name = name;
     }
 
-    List<Threshold> thresholds;
-    String name;
+    public Deduction(String name, List<Threshold> thresholds, RoundingMode roundingMode) {
+        Collections.sort(thresholds, (t1, t2) -> t1.amountLimit < t2.amountLimit ? -1 : 1);
+        this.thresholds = thresholds;
+        this.name = name;
+        this.roundingMode = roundingMode;
+    }
+
+    public Deduction() {
+
+    }
 
     public static class Threshold {
         double amountLimit;
@@ -47,6 +63,14 @@ public class Deduction {
             double amountAtThreshold = (taxableAmountAtPercentage * threshold.percentage / 100);
             totalDeductions += amountAtThreshold;
         }
+        if (roundingMode != null) {
+            BigDecimal totalDeductionsBD = BigDecimal.valueOf(totalDeductions).setScale(0, roundingMode);
+            totalDeductions = totalDeductionsBD.doubleValue();
+        }
         return totalDeductions;
+    }
+
+    public String getName() {
+        return name;
     }
 }

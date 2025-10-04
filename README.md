@@ -34,17 +34,17 @@ example logic
         }
 */
         /*
-    Deduction.Threshold lowerLimit = new Deduction.Threshold(12500,20);
-    Deduction.Threshold upperLimit = new Deduction.Threshold(40000, 40);
-    List<Deduction.Threshold> incomeTaxThresholds = new ArrayList<>();
+    deduction.Deduction.Threshold lowerLimit = new deduction.Deduction.Threshold(12500,20);
+    deduction.Deduction.Threshold upperLimit = new deduction.Deduction.Threshold(40000, 40);
+    List<deduction.Deduction.Threshold> incomeTaxThresholds = new ArrayList<>();
     incomeTaxThresholds.add(upperLimit);
     incomeTaxThresholds.add(lowerLimit);
-    Deduction incomeTax = new Deduction("Income Tax", incomeTaxThresholds);
-    List<Deduction.Threshold> nationalInsuranceThresholds = new ArrayList<>();
-    Deduction.Threshold niThreshold1 = new Deduction.Threshold(8632,12);
+    deduction.Deduction incomeTax = new deduction.Deduction("Income Tax", incomeTaxThresholds);
+    List<deduction.Deduction.Threshold> nationalInsuranceThresholds = new ArrayList<>();
+    deduction.Deduction.Threshold niThreshold1 = new deduction.Deduction.Threshold(8632,12);
     nationalInsuranceThresholds.add(niThreshold1);
-    Deduction nationalInsurance = new Deduction("National Insurance", nationalInsuranceThresholds);
-    List<Deduction> deductions = new ArrayList<>();
+    deduction.Deduction nationalInsurance = new deduction.Deduction("National Insurance", nationalInsuranceThresholds);
+    List<deduction.Deduction> deductions = new ArrayList<>();
     deductions.add(incomeTax);
     deductions.add(nationalInsurance);
 

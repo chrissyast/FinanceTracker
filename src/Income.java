@@ -1,3 +1,4 @@
+import deduction.Deduction;
 import time.Period;
 
 import java.util.List;
@@ -30,13 +31,21 @@ public class Income {
     }
 
     public double totalOfAllDeductions(Period.PeriodType period) {
+        return totalOfAllDeductions(period, false);
+    }
+
+    public double totalOfAllDeductions(Period.PeriodType period, boolean logging) {
         double totalDeductions = 0;
         for (Deduction d : deductions) {
             double deductionAmount = d.totalDeductions(amount / reportPeriodDivisor(period), period);
             totalDeductions += deductionAmount;
-            System.out.println(d.name + " " + deductionAmount);
+            if (logging) {
+                System.out.println(d.getName() + " " + deductionAmount);
+            }
         }
-        System.out.println("Total: " + round(totalDeductions,2));
+        if (logging) {
+            System.out.println("Total: " + round(totalDeductions,2));
+        }
         return totalDeductions;
     }
 }
