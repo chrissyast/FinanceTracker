@@ -2,13 +2,14 @@ import deduction.Deduction;
 import time.Period;
 
 import java.util.List;
+import java.util.Set;
 
 public class Income {
     double amount;
-    List<Deduction> deductions;
+    Set<Deduction> deductions;
     Period.PeriodType period;
 
-    public Income(double amount, List<Deduction> deductions, Period.PeriodType period) {
+    public Income(double amount, Set<Deduction> deductions, Period.PeriodType period) {
         this.amount = amount;
         this.deductions = deductions;
         this.period = period;
